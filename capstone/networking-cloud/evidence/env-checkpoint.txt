@@ -1,0 +1,5 @@
+Sun Nov 29 12:22:23 CST 2026
+zsh: command not found: k3d
+zsh: command not found: kubectl
+zsh: command not found: kubectl
+zsh: command not found: kubectl
