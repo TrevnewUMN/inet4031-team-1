@@ -1,7 +1,7 @@
 # Criterion 2: node drill #1 (2026-11-29) - FAILED the 1% threshold
 
 Script: `scripts/node-drill.sh`, k6 script: `k6/drill.js`.
-Files: `drill-before.txt`, `drill-times.txt`, `drill-watch.txt` (nodes and pods every 15 s), `drill-k6.txt`.
+Files: `drill-1-before.txt`, `drill-1-times.txt`, `drill-1-watch.txt` (nodes and pods every 15 s), `drill-1-k6.txt`.
 
 ## Times
 
@@ -24,7 +24,7 @@ Before the drill: db on agent-1 (not stopped). Flask had 2 pods (agent-0, agent-
 
 ## Why `/health` failed
 
-- agent-0 was still shown as `Ready` at 13:10:35, about 47 s after it stopped, and `NotReady` only on the next samples (see `drill-watch.txt`). Kubernetes waits a grace period before it decides a node is dead.
+- agent-0 was still shown as `Ready` at 13:10:35, about 47 s after it stopped, and `NotReady` only on the next samples (see `drill-1-watch.txt`). Kubernetes waits a grace period before it decides a node is dead.
 - Until then, the Flask pod on agent-0 stayed in the `flask` Service, so kube-proxy kept sending about half of nginx's connections to a pod that could not answer. Those requests hung until k6's 10 s timeout.
 - Readiness probes cannot help here: the kubelet that runs them was on the stopped node.
 - Check: 6.41% of about 2,100 `/health` requests is about 135, which is half of 5 req/s for about 54 s, matching the detection delay.
