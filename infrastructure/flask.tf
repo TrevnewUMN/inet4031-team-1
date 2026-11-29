@@ -37,6 +37,18 @@ resource "kubernetes_deployment" "flask" {
         automount_service_account_token = false
         enable_service_links            = false
 
+        # [PREDICT ONLY] capstone: spread Flask pods across nodes (live change made with kubectl patch)
+        topology_spread_constraint {
+          max_skew           = 1
+          topology_key       = "kubernetes.io/hostname"
+          when_unsatisfiable = "ScheduleAnyway"
+          label_selector {
+            match_labels = {
+              app = "flask"
+            }
+          }
+        }
+
         container {
           name              = "flask"
           image             = "team1-flask:latest"
@@ -59,6 +71,16 @@ resource "kubernetes_deployment" "flask" {
             failure_threshold = 3
             period_seconds    = 10
             timeout_seconds   = 5
+          }
+
+          # [PREDICT ONLY] capstone: readiness probe (live change made with kubectl patch)
+          readiness_probe {
+            exec {
+              command = ["curl", "-f", "http://localhost:5000/health"]
+            }
+            failure_threshold = 2
+            period_seconds    = 5
+            timeout_seconds   = 3
           }
 
           resources {

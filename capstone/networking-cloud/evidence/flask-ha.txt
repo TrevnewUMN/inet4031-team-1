@@ -1,0 +1,14 @@
+## Flask HA change - Sun Nov 29 12:38:13 PM CST 2026
+# Patch: capstone/networking-cloud/manifests/flask-ha-patch.yaml (readiness probe + spread across nodes)
+# Note: first rollout put 2 pods on server-0 (ScheduleAnyway is a soft rule); deleted one pod and it rescheduled to agent-1
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES               SELECTOR
+flask   3/3     3            3           46d   flask        team1-flask:latest   app=flask
+NAME                     READY   STATUS    RESTARTS   AGE     IP            NODE                 NOMINATED NODE   READINESS GATES
+flask-7d67964f96-6hs5p   1/1     Running   0          4m21s   10.42.2.43    k3d-team1-server-0   <none>           <none>
+flask-7d67964f96-9cnvw   1/1     Running   0          2m21s   10.42.1.107   k3d-team1-agent-1    <none>           <none>
+flask-7d67964f96-zjxcz   1/1     Running   0          4m13s   10.42.0.99    k3d-team1-agent-0    <none>           <none>
+NAME                     READY   STATUS    RESTARTS   AGE     IP            NODE                 NOMINATED NODE   READINESS GATES
+nginx-5674cd56b7-466vv   1/1     Running   0          8m31s   10.42.1.106   k3d-team1-agent-1    <none>           <none>
+nginx-5674cd56b7-ct2wc   1/1     Running   0          8m25s   10.42.2.41    k3d-team1-server-0   <none>           <none>
+health: 200
+api: 200
