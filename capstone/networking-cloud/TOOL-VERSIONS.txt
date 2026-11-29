@@ -1,5 +1,6 @@
-k3d: 
-kubectl: 
-k6: 
-helm: 
-docker: 
+k3d: k3d version v5.9.0
+kubectl: Client Version: v1.35.5
+k6: k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+helm: v3.22.0+g144ca65
+docker: Docker version 29.10.0, build fdd4b8e
+Server Version: v1.35.5+k3s1
