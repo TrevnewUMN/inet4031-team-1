@@ -1,4 +1,9 @@
 resource "kubernetes_deployment" "flask" {
+  # [PREDICT ONLY] capstone: the HPA owns the replica count, so OpenTofu should not reset it
+  lifecycle {
+    ignore_changes = [spec[0].replicas]
+  }
+
   metadata {
     name      = "flask"
     namespace = "default"
@@ -133,6 +138,39 @@ resource "kubernetes_service" "flask" {
       name        = "5000"
       port        = 5000
       target_port = 5000
+    }
+  }
+}
+
+# [PREDICT ONLY] capstone: Flask autoscaler (live object created with kubectl apply -f capstone/networking-cloud/manifests/flask-hpa.yaml)
+resource "kubernetes_horizontal_pod_autoscaler_v2" "flask" {
+  metadata {
+    name      = "flask"
+    namespace = "default"
+    labels = {
+      app = "flask"
+    }
+  }
+
+  spec {
+    min_replicas = 2
+    max_replicas = 4
+
+    scale_target_ref {
+      api_version = "apps/v1"
+      kind        = "Deployment"
+      name        = "flask"
+    }
+
+    metric {
+      type = "Resource"
+      resource {
+        name = "cpu"
+        target {
+          type                = "Utilization"
+          average_utilization = 60
+        }
+      }
     }
   }
 }
