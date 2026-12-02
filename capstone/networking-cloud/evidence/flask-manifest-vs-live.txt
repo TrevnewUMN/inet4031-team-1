@@ -1,0 +1,7 @@
+## manifests/flask-deployment.yaml vs live Flask - Wed Dec  2 03:21:40 AM CST 2026
+# Only differences left: generation (internal counter) and replicas (owned by the HPA; the file has no replicas line).
+# Found and fixed: live CPU limit is 100m, but flask.tf and this file said 500m. Both now say 100m, matching what we tested.
+-  generation: 11
++  generation: 12
+-  replicas: 2
++  replicas: 1
