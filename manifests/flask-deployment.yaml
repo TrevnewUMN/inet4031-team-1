@@ -1,49 +1,71 @@
+# Flask Deployment, matching what runs live (infrastructure/flask.tf + capstone changes).
+# Used by the rebuild, where tofu is not allowed. No "replicas:" line on purpose:
+# the HPA (capstone/networking-cloud/manifests/flask-hpa.yaml) owns the count, 2 to 4.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  annotations:
-    kompose.cmd: kompose convert -f ../week-2/docker-compose.yml
-    kompose.version: 1.38.0 (a8f5d1cbd)
+  name: flask
+  namespace: default
   labels:
     app: flask
-  name: flask
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: flask
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   template:
     metadata:
-      annotations:
-        kompose.cmd: kompose convert -f ../week-2/docker-compose.yml
-        kompose.version: 1.38.0 (a8f5d1cbd)
       labels:
         app: flask
     spec:
+      serviceAccountName: flask-app
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: flask
       containers:
-        - envFrom:
-            - secretRef:
-                name: flask-credentials
+        - name: flask
           image: team1-flask:latest
           imagePullPolicy: IfNotPresent
-          livenessProbe:
-            exec:
-              command:
-                - curl
-                - -f
-                - http://localhost:5000/health
-            failureThreshold: 3
-            periodSeconds: 10
-            timeoutSeconds: 5
-          name: flask
+          envFrom:
+            - secretRef:
+                name: flask-credentials
+                optional: false
           ports:
             - containerPort: 5000
               protocol: TCP
+          livenessProbe:
+            exec:
+              command: ["curl", "-f", "http://localhost:5000/health"]
+            failureThreshold: 3
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            exec:
+              command: ["curl", "-f", "http://localhost:5000/health"]
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
           resources:
             requests:
               cpu: 100m
               memory: 128Mi
             limits:
-              cpu: 500m
+              cpu: 100m
               memory: 256Mi
-      restartPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+            capabilities:
+              drop: ["ALL"]

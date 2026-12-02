@@ -90,7 +90,7 @@ resource "kubernetes_deployment" "flask" {
 
           resources {
             limits = {
-              cpu    = "500m"
+              cpu    = "100m" # was 500m; the live cluster runs 100m (found with kubectl diff, Dec 2)
               memory = "256Mi"
             }
             requests = {

@@ -3,15 +3,18 @@ import { check } from 'k6';
 
 const BASE = __ENV.BASE_URL || 'http://localhost:8091';
 
-// Node drill: 7 minutes of steady traffic. agent-0 is stopped at ~1:00 and started at ~4:30.
+// Node drill: 7 minutes of steady traffic by default (set DRILL_DURATION to shorten it for the demo).
+// agent-0 is stopped at ~1:00 and started at ~4:30.
 // Pass/fail (ADR): /health failures under 1%. /api/incidents is measured separately
 // because it depends on CoreDNS, which runs only on agent-0.
+const DURATION = __ENV.DRILL_DURATION || '7m';
+
 export const options = {
   scenarios: {
     health: { executor: 'constant-arrival-rate', exec: 'health', rate: 5, timeUnit: '1s',
-              duration: '7m', preAllocatedVUs: 20, maxVUs: 60 },
+              duration: DURATION, preAllocatedVUs: 20, maxVUs: 60 },
     incidents: { executor: 'constant-arrival-rate', exec: 'incidents', rate: 1, timeUnit: '1s',
-                 duration: '7m', preAllocatedVUs: 5, maxVUs: 20 },
+                 duration: DURATION, preAllocatedVUs: 5, maxVUs: 20 },
   },
   thresholds: {
     'http_req_failed{scenario:health}': ['rate<0.01'],
