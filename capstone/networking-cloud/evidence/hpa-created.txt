@@ -1,0 +1,25 @@
+## Flask HPA created - Sun Nov 29 12:40:58 PM CST 2026
+NAME    REFERENCE          TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask   Deployment/flask   cpu: 11%/60%   2         4         3          45s
+Name:                                                  flask
+Namespace:                                             default
+Labels:                                                app=flask
+Annotations:                                           <none>
+CreationTimestamp:                                     Sun, 29 Nov 2026 12:40:13 -0600
+Reference:                                             Deployment/flask
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  12% (12m) / 60%
+Min replicas:                                          2
+Max replicas:                                          4
+Deployment pods:                                       3 current / 3 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:           <none>
+NAME                     CPU(cores)   MEMORY(bytes)   
+flask-7d67964f96-6hs5p   12m          24Mi            
+flask-7d67964f96-9cnvw   11m          25Mi            
+flask-7d67964f96-zjxcz   14m          27Mi            

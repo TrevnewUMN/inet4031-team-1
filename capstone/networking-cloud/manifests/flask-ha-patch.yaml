@@ -1,0 +1,18 @@
+spec:
+  template:
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: flask
+      containers:
+        - name: flask
+          readinessProbe:
+            exec:
+              command: ["curl", "-f", "http://localhost:5000/health"]
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2

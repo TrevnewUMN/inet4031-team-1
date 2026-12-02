@@ -1,0 +1,28 @@
+Sun Nov 29 12:23:15 PM CST 2026
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES               SELECTOR
+db      1/1     1            1           46d   db           postgres:15-alpine   app=db
+flask   3/3     3            3           46d   flask        team1-flask:latest   app=flask
+nginx   1/1     1            1           46d   nginx        nginx:alpine         app=nginx
+NAME                    READY   STATUS      RESTARTS      AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+db-959c89db4-cpb5t      1/1     Running     4 (9d ago)    44d   10.42.1.103   k3d-team1-agent-1   <none>           <none>
+db-959c89db4-hx9tg      0/1     Completed   0             44d   <none>        k3d-team1-agent-1   <none>           <none>
+db-959c89db4-t76b8      0/1     Completed   1 (44d ago)   46d   <none>        k3d-team1-agent-1   <none>           <none>
+flask-766db8d85-64ch9   1/1     Running     1 (9d ago)    9d    10.42.1.99    k3d-team1-agent-1   <none>           <none>
+flask-766db8d85-dpkpg   1/1     Running     1 (9d ago)    9d    10.42.0.93    k3d-team1-agent-0   <none>           <none>
+flask-766db8d85-h9bnc   1/1     Running     0             9d    10.42.0.92    k3d-team1-agent-0   <none>           <none>
+nginx-6d5b977d6-c8x7m   0/1     Completed   0             44d   <none>        k3d-team1-agent-1   <none>           <none>
+nginx-6d5b977d6-gw56f   0/1     Completed   0             44d   <none>        k3d-team1-agent-0   <none>           <none>
+nginx-6d5b977d6-k8xbt   0/1     Completed   0             44d   <none>        k3d-team1-agent-1   <none>           <none>
+nginx-6d5b977d6-lrjbp   0/1     Completed   2 (44d ago)   46d   <none>        k3d-team1-agent-1   <none>           <none>
+nginx-6d5b977d6-sp86m   0/1     Completed   0             44d   <none>        k3d-team1-agent-1   <none>           <none>
+nginx-6d5b977d6-tpfcz   0/1     Completed   0             44d   <none>        k3d-team1-agent-0   <none>           <none>
+nginx-6d5b977d6-wstwk   1/1     Running     5 (9d ago)    44d   10.42.0.95    k3d-team1-agent-0   <none>           <none>
+No resources found in default namespace.
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           47d
+NAME                    CPU(cores)   MEMORY(bytes)   
+db-959c89db4-cpb5t      5m           26Mi            
+flask-766db8d85-64ch9   4m           38Mi            
+flask-766db8d85-dpkpg   4m           27Mi            
+flask-766db8d85-h9bnc   4m           28Mi            
+nginx-6d5b977d6-wstwk   3m           8Mi             

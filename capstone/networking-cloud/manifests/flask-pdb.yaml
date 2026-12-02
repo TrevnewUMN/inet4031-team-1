@@ -2,7 +2,8 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: flask-pdb
-  namespace: default
+  labels:
+    app: flask
 spec:
   minAvailable: 1
   selector:

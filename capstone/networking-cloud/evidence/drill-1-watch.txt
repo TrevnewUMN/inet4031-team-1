@@ -1,0 +1,224 @@
+== 13:08:48
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     32m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     34m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     39m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     39m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:09:03
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     33m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     35m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     39m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     39m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:09:18
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     33m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     35m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     39m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     39m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:09:34
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     33m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     35m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     39m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     39m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:09:49
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     33m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     35m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     40m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     40m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:10:04
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     34m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     36m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     40m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     40m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:10:20
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     34m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     36m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     40m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     40m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:10:35
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     34m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     36m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     40m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     40m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:10:51
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     35m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     36m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     41m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     41m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:11:07
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     35m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     37m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     41m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     41m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:11:22
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     35m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     37m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     41m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     41m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:11:37
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     35m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     37m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     41m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     41m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:11:53
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     36m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     37m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     42m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     42m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:12:08
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     36m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     38m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     42m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     42m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:12:23
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     36m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     38m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     42m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     42m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:12:38
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     36m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     38m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     42m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     42m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:12:54
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     37m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     38m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     43m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     43m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:13:09
+k3d-team1-agent-0    NotReady   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready      <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready      control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0     37m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   0     39m   10.42.0.99    k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0     43m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0     43m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:13:25
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0            37m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   0/1   Running   1 (5s ago)   39m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0            43m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0            43m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:13:40
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0             37m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (20s ago)   39m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0             43m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0             43m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:13:55
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0             38m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (35s ago)   39m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0             44m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0             44m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:14:10
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0             38m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (51s ago)   40m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0             44m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0             44m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:14:26
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0             38m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (66s ago)   40m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0             44m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0             44m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:14:41
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0             38m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (81s ago)   40m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0             44m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0             44m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:14:56
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0             39m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (97s ago)   40m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0             45m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0             45m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:15:12
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0              39m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (112s ago)   41m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0              45m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0              45m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:15:27
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0              39m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (2m7s ago)   41m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0              45m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0              45m   10.42.2.41    k3d-team1-server-0   <none>   <none>
+== 13:15:42
+k3d-team1-agent-0    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready   <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready   control-plane   47d   v1.35.5+k3s1
+flask-7d67964f96-9cnvw   1/1   Running   0               39m   10.42.1.107   k3d-team1-agent-1    <none>   <none>
+flask-7d67964f96-zjxcz   1/1   Running   1 (2m22s ago)   41m   10.42.0.100   k3d-team1-agent-0    <none>   <none>
+nginx-5674cd56b7-466vv   1/1   Running   0               46m   10.42.1.106   k3d-team1-agent-1    <none>   <none>
+nginx-5674cd56b7-ct2wc   1/1   Running   0               45m   10.42.2.41    k3d-team1-server-0   <none>   <none>
