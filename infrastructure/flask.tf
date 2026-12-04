@@ -1,4 +1,9 @@
 resource "kubernetes_deployment" "flask" {
+  # [PREDICT ONLY] capstone: the HPA owns the replica count, so OpenTofu should not reset it
+  lifecycle {
+    ignore_changes = [spec[0].replicas]
+  }
+
   metadata {
     name      = "flask"
     namespace = "default"
@@ -37,6 +42,18 @@ resource "kubernetes_deployment" "flask" {
         automount_service_account_token = false
         enable_service_links            = false
 
+        # [PREDICT ONLY] capstone: spread Flask pods across nodes (live change made with kubectl patch)
+        topology_spread_constraint {
+          max_skew           = 1
+          topology_key       = "kubernetes.io/hostname"
+          when_unsatisfiable = "ScheduleAnyway"
+          label_selector {
+            match_labels = {
+              app = "flask"
+            }
+          }
+        }
+
         container {
           name              = "flask"
           image             = "team1-flask:latest"
@@ -61,9 +78,19 @@ resource "kubernetes_deployment" "flask" {
             timeout_seconds   = 5
           }
 
+          # [PREDICT ONLY] capstone: readiness probe (live change made with kubectl patch)
+          readiness_probe {
+            exec {
+              command = ["curl", "-f", "http://localhost:5000/health"]
+            }
+            failure_threshold = 2
+            period_seconds    = 5
+            timeout_seconds   = 3
+          }
+
           resources {
             limits = {
-              cpu    = "500m"
+              cpu    = "100m" # was 500m; the live cluster runs 100m (found with kubectl diff, Dec 2)
               memory = "256Mi"
             }
             requests = {
@@ -111,6 +138,39 @@ resource "kubernetes_service" "flask" {
       name        = "5000"
       port        = 5000
       target_port = 5000
+    }
+  }
+}
+
+# [PREDICT ONLY] capstone: Flask autoscaler (live object created with kubectl apply -f capstone/networking-cloud/manifests/flask-hpa.yaml)
+resource "kubernetes_horizontal_pod_autoscaler_v2" "flask" {
+  metadata {
+    name      = "flask"
+    namespace = "default"
+    labels = {
+      app = "flask"
+    }
+  }
+
+  spec {
+    min_replicas = 2
+    max_replicas = 4
+
+    scale_target_ref {
+      api_version = "apps/v1"
+      kind        = "Deployment"
+      name        = "flask"
+    }
+
+    metric {
+      type = "Resource"
+      resource {
+        name = "cpu"
+        target {
+          type                = "Utilization"
+          average_utilization = 60
+        }
+      }
     }
   }
 }

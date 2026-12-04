@@ -1,0 +1,12 @@
+## HPA scale-down after the stepped test - Sun Nov 29 01:00:31 PM CST 2026
+# k6 test ended 12:53:45; HPA waits 5 minutes before scaling down
+NAME    REFERENCE          TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask   Deployment/flask   cpu: 12%/60%   2         4         2          20m
+Events:
+  Type    Reason             Age   From                       Message
+  ----    ------             ----  ----                       -------
+  Normal  SuccessfulRescale  13m   horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  91s   horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+flask-7d67964f96-9cnvw   1/1     Running   0          24m   10.42.1.107   k3d-team1-agent-1   <none>           <none>
+flask-7d67964f96-zjxcz   1/1     Running   0          26m   10.42.0.99    k3d-team1-agent-0   <none>           <none>

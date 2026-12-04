@@ -1,0 +1,8 @@
+## nginx HA change - Sun Nov 29 12:30:53 PM CST 2026
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES         SELECTOR
+nginx   2/2     2            2           46d   nginx        nginx:alpine   app=nginx
+NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+nginx-5674cd56b7-466vv   1/1     Running   0          71s   10.42.1.106   k3d-team1-agent-1    <none>           <none>
+nginx-5674cd56b7-ct2wc   1/1     Running   0          65s   10.42.2.41    k3d-team1-server-0   <none>           <none>
+health: 200
+api: 200

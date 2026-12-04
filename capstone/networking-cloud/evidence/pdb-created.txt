@@ -1,0 +1,9 @@
+## PodDisruptionBudgets created - Sun Nov 29 01:03:10 PM CST 2026
+NAME        MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+flask-pdb   1               N/A               1                     0s
+nginx-pdb   1               N/A               1                     0s
+NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+flask-7d67964f96-9cnvw   1/1     Running   0          27m   10.42.1.107   k3d-team1-agent-1    <none>           <none>
+flask-7d67964f96-zjxcz   1/1     Running   0          29m   10.42.0.99    k3d-team1-agent-0    <none>           <none>
+nginx-5674cd56b7-466vv   1/1     Running   0          33m   10.42.1.106   k3d-team1-agent-1    <none>           <none>
+nginx-5674cd56b7-ct2wc   1/1     Running   0          33m   10.42.2.41    k3d-team1-server-0   <none>           <none>

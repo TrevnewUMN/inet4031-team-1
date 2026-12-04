@@ -1,0 +1,47 @@
+## Drill pre-check - Sun Nov 29 01:06:23 PM CST 2026
+NAME                  ROLE           CLUSTER   STATUS
+k3d-myapp-agent-0     agent          myapp     running
+k3d-myapp-agent-1     agent          myapp     running
+k3d-myapp-server-0    server         myapp     exited
+k3d-myapp-serverlb    loadbalancer   myapp     exited
+k3d-team-5-agent-0    agent          team-5    running
+k3d-team-5-agent-1    agent          team-5    running
+k3d-team-5-server-0   server         team-5    running
+k3d-team-5-serverlb   loadbalancer   team-5    running
+k3d-team1-agent-0     agent          team1     running
+k3d-team1-agent-1     agent          team1     running
+k3d-team1-server-0    server         team1     running
+k3d-team1-serverlb    loadbalancer   team1     running
+k3d-team2-agent-0-0   agent          team2     running
+k3d-team2-agent-1-0   agent          team2     running
+k3d-team2-server-0    server         team2     running
+k3d-team2-serverlb    loadbalancer   team2     exited
+k3d-team3-agent-0     agent          team3     running
+k3d-team3-agent-1     agent          team3     running
+k3d-team3-server-0    server         team3     exited
+k3d-team3-serverlb    loadbalancer   team3     restarting
+k3d-team6-agent-0     agent          team6     running
+k3d-team6-agent-1     agent          team6     running
+k3d-team6-server-0    server         team6     running
+k3d-team6-serverlb    loadbalancer   team6     running
+NAME                 STATUS   ROLES           AGE   VERSION
+k3d-team1-agent-0    Ready    <none>          47d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready    <none>          47d   v1.35.5+k3s1
+k3d-team1-server-0   Ready    control-plane   47d   v1.35.5+k3s1
+# app pods and where they run:
+NAME                     READY   STATUS      RESTARTS      AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+db-959c89db4-cpb5t       1/1     Running     4 (9d ago)    44d   10.42.1.103   k3d-team1-agent-1    <none>           <none>
+db-959c89db4-hx9tg       0/1     Completed   0             44d   <none>        k3d-team1-agent-1    <none>           <none>
+db-959c89db4-t76b8       0/1     Completed   1 (44d ago)   46d   <none>        k3d-team1-agent-1    <none>           <none>
+flask-7d67964f96-9cnvw   1/1     Running     0             30m   10.42.1.107   k3d-team1-agent-1    <none>           <none>
+flask-7d67964f96-zjxcz   1/1     Running     0             32m   10.42.0.99    k3d-team1-agent-0    <none>           <none>
+nginx-5674cd56b7-466vv   1/1     Running     0             36m   10.42.1.106   k3d-team1-agent-1    <none>           <none>
+nginx-5674cd56b7-ct2wc   1/1     Running     0             36m   10.42.2.41    k3d-team1-server-0   <none>           <none>
+# everything on agent-0 (the node we plan to stop):
+NAMESPACE     NAME                                             READY   STATUS    RESTARTS     AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+default       flask-7d67964f96-zjxcz                           1/1     Running   0            32m   10.42.0.99   k3d-team1-agent-0   <none>           <none>
+kube-system   coredns-8db54c48d-6bjzk                          1/1     Running   6 (9d ago)   47d   10.42.0.96   k3d-team1-agent-0   <none>           <none>
+kube-system   metrics-server-786d997795-l6g54                  1/1     Running   4 (9d ago)   26d   10.42.0.97   k3d-team1-agent-0   <none>           <none>
+kube-system   svclb-nginx-1ab03e81-xzfxx                       1/1     Running   7 (9d ago)   46d   10.42.0.94   k3d-team1-agent-0   <none>           <none>
+monitoring    prometheus-kube-state-metrics-798fb7d7b8-c4bpx   1/1     Running   4 (9d ago)   26d   10.42.0.98   k3d-team1-agent-0   <none>           <none>
+monitoring    prometheus-prometheus-node-exporter-r8qg5        1/1     Running   5 (9d ago)   37d   100.97.1.2   k3d-team1-agent-0   <none>           <none>

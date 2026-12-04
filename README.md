@@ -16,6 +16,43 @@ Project Board: https://github.com/users/TrevnewUMN/projects/2
 
 Google Doc Link: https://docs.google.com/document/d/1jXFGI4mOJ7J8z_GTm8XBg73XenUyOn21bZ06uHsus9M/edit?usp=sharing
 
+## How to run this (Networking & Cloud capstone)
+
+This brings the app and our capstone work (2 nginx and 2-4 Flask pods spread across nodes, the Flask autoscaler, PodDisruptionBudgets, the nginx retry) up from this repo on a **clean shared VM**. It needs no sudo. **Ansible (`ansible/`) and OpenTofu (`infrastructure/`, marked [PREDICT ONLY]) are reference only: do not run them.** Nothing below depends on them.
+
+**1. Sign in and clone** (on a new VM, if the repo is private):
+
+```bash
+gh auth login                      # one teammate signs in; run `gh auth logout` at the end
+git clone https://github.com/TrevnewUMN/inet4031-team-1.git
+cd inet4031-team-1
+```
+
+**2. Check the tools** (pre-installed by the TA; if one is missing, tell the TA, do not install it):
+
+```bash
+docker ps --filter name=k3d- ; k3d version ; kubectl version --client ; helm version --short ; k6 version
+```
+
+**3. Rebuild** (about 5 minutes): creates cluster `team1` (1 server, 2 agents, port 8091, subnet `100.97.1.0/24`), builds and imports the Flask image, applies `manifests/`, adds the HPA and PDBs, and installs Prometheus with the Week 5 values. It stops if a `team1` cluster already exists.
+
+```bash
+bash capstone/networking-cloud/scripts/rebuild.sh
+```
+
+**4. Proof of life** (about 1.5 minutes): 3 nodes Ready, HPA and PDBs exist, `/health` returns 200 on port 8091, and a 60-second k6 run completes. It should end with `PROOF OF LIFE: PASS`.
+
+```bash
+bash capstone/networking-cloud/scripts/proof-of-life.sh
+```
+
+**Good to know**
+
+- Commands expect the kube context `k3d-team1` (`kubectl config current-context`).
+- App: `curl http://localhost:8091/health`. Prometheus: `kubectl port-forward -n monitoring svc/prometheus-server 9091:80` in its own terminal, in the foreground.
+- `manifests/db-secret.yaml` and `manifests/flask-secret.yaml` hold placeholder lab passwords so a fresh rebuild works. The real passwords on our lab cluster are not in git. Never apply those two files to the existing cluster.
+- To operate, test, and recover the system (load tests, node drill, rollback), see `capstone/networking-cloud/RUNBOOK.md`.
+
 ## Project Overview
 
 This repository contains Team 1's work for INET 4031. Our project uses a three-tier application with Nginx as the frontend, Flask as the backend, and PostgreSQL as the database.

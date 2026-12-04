@@ -1,0 +1,54 @@
+## Proof of life - Wed Dec  2 03:24:05 AM CST 2026
+# Context: k3d-team1
+NAME                 STATUS   ROLES           AGE   VERSION
+k3d-team1-agent-0    Ready    <none>          50d   v1.35.5+k3s1
+k3d-team1-agent-1    Ready    <none>          50d   v1.35.5+k3s1
+k3d-team1-server-0   Ready    control-plane   50d   v1.35.5+k3s1
+PASS  3 nodes Ready
+PASS  HPA flask exists
+PASS  PDBs flask-pdb and nginx-pdb exist
+NAME                                        REFERENCE          TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask   Deployment/flask   cpu: 13%/60%   2         4         2          2d14h
+
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/flask-pdb   1               N/A               1                     2d14h
+poddisruptionbudget.policy/nginx-pdb   1               N/A               1                     2d14h
+PASS  /health returns 200 on port 8091
+# 60-second k6 run:
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 241     4.016154/s
+    checks_succeeded...: 100.00% 241 out of 241
+    checks_failed......: 0.00%   0 out of 241
+
+    ✓ health 200
+
+    HTTP
+    http_req_duration..............: avg=11.1ms  min=3.4ms  med=6.32ms max=165.26ms p(90)=17.2ms  p(95)=65.93ms
+      { expected_response:true }...: avg=11.1ms  min=3.4ms  med=6.32ms max=165.26ms p(90)=17.2ms  p(95)=65.93ms
+    http_req_failed................: 0.00% 0 out of 241
+    http_reqs......................: 241   4.016154/s
+
+    EXECUTION
+    iteration_duration.............: avg=11.57ms min=3.67ms med=6.72ms max=165.6ms  p(90)=17.59ms p(95)=66.23ms
+    iterations.....................: 241   4.016154/s
+    vus............................: 0     min=0        max=0
+    vus_max........................: 5     min=5        max=5
+
+    NETWORK
+    data_received..................: 41 kB 687 B/s
+    data_sent......................: 18 kB 305 B/s
+
+
+
+PASS  60-second k6 run completed
+
+PROOF OF LIFE: PASS
