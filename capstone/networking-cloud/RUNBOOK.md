@@ -28,6 +28,14 @@ All commands run on the shared VM, from the repo root (`~/inet4031-team-1`), as 
 
 ## 1. Daily health check (2 minutes)
 
+Quick version, one short command (nodes, pods, HPA, PDBs, and response codes and times):
+
+```bash
+bash capstone/networking-cloud/scripts/status.sh
+```
+
+The full set of checks:
+
 ```bash
 kubectl config current-context          # must say k3d-team1
 kubectl get nodes                       # all 3 Ready
@@ -92,7 +100,7 @@ Only if it prints `test is successful`, apply it and restart nginx (section 2).
 | --- | --- | --- | --- |
 | Baseline | `k6 run capstone/networking-cloud/k6/baseline.js` | 2 min | Normal speed (we measured 8.41 req/s, p95 306 ms) |
 | Stepped 1x/2x/3x (graded) | see below | 11 min | HPA scales Flask up, then back down |
-| Demo load | `k6 run capstone/networking-cloud/k6/demo-load.js` | 2.5 min | Jumps straight to 3x for the presentation |
+| Demo load | `k6 run capstone/networking-cloud/k6/demo-load.js` | 2.5 min | Climbs from 1x to 3x over 1 minute, then holds 3x, for the presentation |
 
 Stepped test, recording the HPA every 15 seconds:
 
@@ -201,3 +209,4 @@ Installed by `rebuild.sh` with chart `prometheus-community/prometheus` 29.35.0 a
 - **An nginx pod on the stopped node is not covered.** The k3d load balancer in front of nginx has no retry we control, which is why we move nginx before a drill. A possible fix to test is `externalTrafficPolicy: Local` on the nginx Service.
 - **3x load at the 4-pod cap is slow.** No requests failed, but p95 rose to 5.67 s and CPU stayed at 75 to 98% with 4 Flask pods (`evidence/autoscale-result.md`). Each Flask pod's CPU limit is 100m, the same as its request, so at 3x every pod was at its ceiling. `flask.tf` had said 500m; the live value was 100m all along (`evidence/flask-manifest-vs-live.txt`). Raising the limit is the next lever, not more pods (the track caps Flask at 4).
 - **Node failure detection takes about 50 seconds.** agent-0 showed `NotReady` 48 s after it stopped (`evidence/pdb-during-drill.md`). The nginx retry covers this gap for `/health`.
+- **Health checks on a busy Flask pod.** In the Dec 3 dry run, a Flask pod at its 100m CPU limit was restarted by its liveness probe in the middle of the 3x test. The probes now allow 10 s per check and 6 misses (liveness) or 5 s and 3 misses (readiness) before acting.
