@@ -28,7 +28,7 @@ watch -n 2 'kubectl get nodes; echo; kubectl get pods -l "app in (flask,nginx)" 
 | ~5:00 | Jama | `bash capstone/networking-cloud/scripts/proof-of-life.sh` | Proof of life: 3 nodes Ready, HPA and PDBs exist, `/health` 200, 60 s k6 run. While it runs, point at the PDBs in Terminal B: they stop planned maintenance from taking the last pod, not a crash. |
 | ~6:30 | Mohamud | `k6 run capstone/networking-cloud/k6/demo-load.js` | 24 req/s, 3x our baseline. Watch TARGETS pass 60% and REPLICAS climb from 2 in Terminal B. In our full stepped test it went 3 to 4 and back to 2 with 0% failed (`autoscale-result.md`). |
 | ~9:00 | Aisha | (show `evidence/drill-2-result.md`) | The node drill: agent-0 stopped 3.5 minutes. Drill 1 failed at 6.41% because Kubernetes needs about 50 s to notice a dead node. After the nginx retry, drill 2 passed at 0.57%. We also found CoreDNS has only one copy. |
-| ~9:40 | Tim | `kubectl exec deploy/nginx -- nslookup flask` and `kubectl get netpol` | Live proof of the trace: the `flask` name resolves to the Service IP, and the policies match the diagram. |
+| ~9:40 | Tim | `kubectl exec deploy/nginx -- nslookup flask.default.svc.cluster.local` and `kubectl get netpol` | Live proof of the trace: the `flask` name resolves to the Service IP, and the policies match the diagram. |
 
 If there is time left, or the TA wants the drill live: first check that no nginx pod is on agent-0 (RUNBOOK section 4), then run
 `PRE=20 DOWN=150 DRILL_DURATION=3m30s bash capstone/networking-cloud/scripts/node-drill.sh demo` (3.5 minutes).
@@ -64,7 +64,7 @@ k6 run capstone/networking-cloud/k6/demo-load.js
 
 # 5. Network trace
 kubectl get svc nginx flask db
-kubectl exec deploy/nginx -- nslookup flask
+kubectl exec deploy/nginx -- nslookup flask.default.svc.cluster.local
 kubectl get netpol
 
 # 6. Only if asked for a live drill (3.5 minutes; never press Ctrl+C during it)

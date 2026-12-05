@@ -10,9 +10,17 @@ spec:
               app: flask
       containers:
         - name: flask
+          # Probes give a busy pod time to answer (dry run, Dec 3: a CPU-starved pod was
+          # restarted by its liveness probe in the middle of the 3x load test).
+          livenessProbe:
+            exec:
+              command: ["curl", "-f", "http://localhost:5000/health"]
+            periodSeconds: 10
+            timeoutSeconds: 10
+            failureThreshold: 6
           readinessProbe:
             exec:
               command: ["curl", "-f", "http://localhost:5000/health"]
             periodSeconds: 5
-            timeoutSeconds: 3
-            failureThreshold: 2
+            timeoutSeconds: 5
+            failureThreshold: 3
