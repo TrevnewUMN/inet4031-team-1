@@ -73,9 +73,9 @@ resource "kubernetes_deployment" "flask" {
             exec {
               command = ["curl", "-f", "http://localhost:5000/health"]
             }
-            failure_threshold = 3
+            failure_threshold = 6
             period_seconds    = 10
-            timeout_seconds   = 5
+            timeout_seconds   = 10
           }
 
           # [PREDICT ONLY] capstone: readiness probe (live change made with kubectl patch)
@@ -83,9 +83,9 @@ resource "kubernetes_deployment" "flask" {
             exec {
               command = ["curl", "-f", "http://localhost:5000/health"]
             }
-            failure_threshold = 2
+            failure_threshold = 3
             period_seconds    = 5
-            timeout_seconds   = 3
+            timeout_seconds   = 5
           }
 
           resources {

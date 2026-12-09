@@ -1,0 +1,68 @@
+## Request trace - Thu Dec  3 04:03:39 PM CST 2026
+## Services
+NAME    TYPE           CLUSTER-IP      EXTERNAL-IP                        PORT(S)        AGE   SELECTOR
+nginx   LoadBalancer   10.43.70.132    100.97.1.2,100.97.1.3,100.97.1.5   80:32412/TCP   50d   app=nginx
+flask   ClusterIP      10.43.133.158   <none>                             5000/TCP       50d   app=flask
+db      ClusterIP      10.43.35.140    <none>                             5432/TCP       50d   app=db
+## EndpointSlices
+NAME          ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+db-9jzrc      IPv4          5432    10.42.1.103               50d
+flask-k66v2   IPv4          5000    10.42.1.107,10.42.0.106   50d
+nginx-l7jxt   IPv4          80      10.42.1.108,10.42.2.45    50d
+## NetworkPolicies
+NAME                        POD-SELECTOR   AGE
+allow-flask-to-postgres     app=db         34d
+allow-ingress-to-nginx      app=nginx      34d
+allow-nginx-to-flask        app=flask      34d
+allow-prometheus-to-flask   app=flask      12d
+default-deny-ingress        <none>         34d
+## DNS lookup: Flask
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	flask.default.svc.cluster.local
+Address: 10.43.133.158
+
+** server can't find flask.svc.cluster.local: NXDOMAIN
+
+
+** server can't find flask.cluster.local: NXDOMAIN
+
+** server can't find flask.svc.cluster.local: NXDOMAIN
+
+** server can't find flask.cluster.local: NXDOMAIN
+
+** server can't find flask.oit.umn.edu: NXDOMAIN
+
+** server can't find flask.oit.umn.edu: NXDOMAIN
+
+command terminated with exit code 1
+## DNS lookup: Database
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	db.default.svc.cluster.local
+Address: 10.43.35.140
+
+** server can't find db.cluster.local: NXDOMAIN
+
+** server can't find db.svc.cluster.local: NXDOMAIN
+
+** server can't find db.cluster.local: NXDOMAIN
+
+** server can't find db.svc.cluster.local: NXDOMAIN
+
+
+** server can't find db.oit.umn.edu: NXDOMAIN
+
+** server can't find db.oit.umn.edu: NXDOMAIN
+
+command terminated with exit code 1
+## CoreDNS pods
+NAME                      READY   STATUS    RESTARTS       AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+coredns-8db54c48d-6bjzk   1/1     Running   8 (4d2h ago)   51d   10.42.0.108   k3d-team1-agent-0   <none>           <none>
+## Current deployment replicas
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+nginx   2/2     2            2           50d
+flask   2/2     2            2           50d
+db      1/1     1            1           50d

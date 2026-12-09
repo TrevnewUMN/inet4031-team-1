@@ -46,15 +46,15 @@ spec:
           livenessProbe:
             exec:
               command: ["curl", "-f", "http://localhost:5000/health"]
-            failureThreshold: 3
+            failureThreshold: 6
             periodSeconds: 10
-            timeoutSeconds: 5
+            timeoutSeconds: 10
           readinessProbe:
             exec:
               command: ["curl", "-f", "http://localhost:5000/health"]
             periodSeconds: 5
-            timeoutSeconds: 3
-            failureThreshold: 2
+            timeoutSeconds: 5
+            failureThreshold: 3
           resources:
             requests:
               cpu: 100m
