@@ -1,0 +1,38 @@
+## Memory budget (criterion 5) - compiled 2026-12-08
+# The live check could not be run on 2026-12-08 (SSH to the shared VM was refused),
+# so this file collects the memory numbers already saved in other evidence files.
+# Source file is named above each block. Arithmetic: ../MEMORY-BUDGET.md
+
+### Limits and caps (from the manifests in the repo)
+# manifests/flask-deployment.yaml   Flask:  requests memory 128Mi, limits memory 256Mi
+# manifests/nginx-deployment.yaml   nginx:  requests memory 32Mi,  limits memory 64Mi, replicas 2
+# capstone/networking-cloud/manifests/flask-hpa.yaml   minReplicas 2, maxReplicas 4 (track cap: 4)
+# nginx has no autoscaler: fixed at 2 replicas (track cap: 3)
+# db: 1 replica, not scaled
+
+### Baseline, before any capstone change (from baseline-state.txt, 2026-11-29 12:23)
+NAME                    CPU(cores)   MEMORY(bytes)
+db-959c89db4-cpb5t      5m           26Mi
+flask-766db8d85-64ch9   4m           38Mi
+flask-766db8d85-dpkpg   4m           27Mi
+flask-766db8d85-h9bnc   4m           28Mi
+nginx-6d5b977d6-wstwk   3m           8Mi
+
+### After the HPA was created (from hpa-created.txt, 2026-11-29 12:40)
+NAME    REFERENCE          TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask   Deployment/flask   cpu: 11%/60%   2         4         3          45s
+NAME                     CPU(cores)   MEMORY(bytes)
+flask-7d67964f96-6hs5p   12m          24Mi
+flask-7d67964f96-9cnvw   11m          25Mi
+flask-7d67964f96-zjxcz   14m          27Mi
+
+### Worst-case arithmetic (limits of everything added or scaled beyond the baseline)
+# Flask: maxReplicas 4, one more than the baseline's 3      1 x 256Mi = 256Mi
+# nginx: 2 replicas, counted in full (no limit before)      2 x 64Mi  = 128Mi
+# One debug pod at a time (DNS and policy tests)            1 x 64Mi  =  64Mi
+# Total                                                                448Mi of 768Mi (320Mi spare)
+
+### Measured use compared with the limits
+# Flask pods used 24 to 38Mi each: about 10 to 15% of the 256Mi limit
+# nginx used 8Mi: about 13% of the 64Mi limit
+# Debug pods were deleted after each test (RUNBOOK.md)
