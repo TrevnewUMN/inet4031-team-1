@@ -185,6 +185,35 @@ rm -rf ~/inet4031-team-1
 - A pasted command looks cut off or stuck at `>`: press Ctrl+C once to clear the line, then paste one line at a time.
 - Say what happened out loud, keep going with the next step, and log it afterwards in `capstone/networking-cloud/REBUILD-GAPS.md`.
 
+### Recap: what we did
+
+**Where we started.** Harborlight expected about 3x more traffic. Each tier (nginx, Flask, the database) ran a single copy, with no autoscaling and nothing to keep the app up if a server stopped, on one shared server with a 768 Mi memory budget and no new paid services.
+
+**What we built.**
+
+- Flask autoscales from 2 to 4 pods at 60% CPU (the track's cap is 4).
+- nginx runs 2 pods and retries another Flask pod after 1 second if one stops answering.
+- PodDisruptionBudgets for Flask and nginx, pods spread across the 3 nodes, and more patient health checks.
+- Every connection is blocked by default and opened by one named NetworkPolicy; we added `allow-prometheus-to-flask` so monitoring can read Flask's metrics.
+- Worst-case memory of everything we added: 448 Mi of the 768 Mi budget.
+- One script (`rebuild.sh`) rebuilds the whole environment from this repo in about 5 minutes.
+
+**What we proved** (saved output in `capstone/networking-cloud/evidence/`):
+
+| Track criterion | Result |
+| --- | --- |
+| 1. Scale out under 3x load | Flask went to 4 pods; 0.00% failed requests |
+| 2. Under 1% failures with a node stopped | 0.57% (first drill was 6.41%; fixed with the nginx retry) |
+| 3. Disruption budget per scaled tier | flask-pdb and nginx-pdb, and what they did during the drill |
+| 4. Request trace and one tighter policy | Prometheus blocked before, allowed after; an unlisted pod is still refused |
+| 5. Memory under 768 Mi | 448 Mi worst case; Flask pods really use about 25 to 38 Mi |
+
+**What the live demo shows.** The environment is healthy and working, then it is deleted completely, rebuilt from GitHub alone, and is healthy and working again.
+
+**Known limits.** At 3x traffic nothing fails, but the slowest requests take a few seconds because Flask's CPU is the limit even at 4 pods. Cluster DNS (CoreDNS) runs as one copy. The database is not scaled (a track rule).
+
+**More detail:** `capstone/networking-cloud/ARCHITECTURE.md`, `ADR-001.md`, `MEMORY-BUDGET.md`, `evidence/README.md`, and `docs/qa-report-final.md`.
+
 ## Project Overview
 
 This repository contains Team 1's work for INET 4031. Our project uses a three-tier application with Nginx as the frontend, Flask as the backend, and PostgreSQL as the database.
