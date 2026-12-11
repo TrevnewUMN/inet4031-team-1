@@ -53,6 +53,138 @@ bash capstone/networking-cloud/scripts/proof-of-life.sh
 - `manifests/db-secret.yaml` and `manifests/flask-secret.yaml` hold placeholder lab passwords so a fresh rebuild works. The real passwords on our lab cluster are not in git. Never apply those two files to the existing cluster.
 - To operate, test, and recover the system (load tests, node drill, rollback), see `capstone/networking-cloud/RUNBOOK.md`.
 
+## Presentation day: every command, step by step
+
+This is the full live demo in the professor's order, written so the person driving (Tim) can copy each block, paste it, and press Enter. Each step says what you should see before moving on. Run everything as your normal user, not root.
+
+### Before you start (once, before class)
+
+**A. Check the VM has the tools.** On a local VM, the TA's `install-capstone-tools.sh` sits in your home folder:
+
+```bash
+cd ~
+./install-capstone-tools.sh --check
+docker ps
+```
+
+You should see: every tool with a version, and `docker ps` printing a header line with no "permission denied".
+If `docker ps` says **permission denied**, add yourself to the docker group, then reboot and log back in:
+
+```bash
+sudo usermod -aG docker $USER
+sudo reboot
+```
+
+**B. Build it once** (about 5 minutes):
+
+```bash
+cd ~
+git clone https://github.com/TrevnewUMN/inet4031-team-1.git
+cd ~/inet4031-team-1
+bash capstone/networking-cloud/scripts/rebuild.sh
+```
+
+You should see: it ends with `=== Done`. If git says the folder already exists, run `cd ~/inet4031-team-1 && git pull` instead. If `rebuild.sh` says `team1` already exists, it is already built; go to step 1.
+
+### 1. Environment Checkpoint (terminal 1)
+
+```bash
+cd ~/inet4031-team-1
+bash capstone/networking-cloud/scripts/checkpoint.sh
+```
+
+You should see: `team1` in the cluster list, 3 nodes `Ready`, db 1/1, flask 2/2, nginx 2/2, 5 network policies, Prometheus pods `Running`, and `health: 200`.
+
+### 2. Show the solution is complete and functional
+
+**2a. Proof of life** (terminal 1, about 1.5 minutes):
+
+```bash
+bash capstone/networking-cloud/scripts/proof-of-life.sh
+```
+
+You should see: `PROOF OF LIFE: PASS`.
+
+**2b. Dashboard** (open a **second terminal** on the VM and leave this running):
+
+```bash
+cd ~/inet4031-team-1
+watch -n 2 'kubectl get nodes; echo; kubectl get pods -l "app in (flask,nginx)" -o wide; echo; kubectl get hpa,pdb'
+```
+
+**2c. 3x load test** (back in terminal 1, about 2.5 minutes):
+
+```bash
+k6 run capstone/networking-cloud/k6/demo-load.js
+```
+
+You should see: Flask `REPLICAS` climb from 2 on the dashboard, and `http_req_failed` close to 0.00% at the end.
+
+**2d. Network trace** (terminal 1):
+
+```bash
+kubectl get svc nginx flask db
+kubectl exec deploy/nginx -- nslookup flask.default.svc.cluster.local
+kubectl get netpol
+```
+
+You should see: the address from `nslookup` matches the flask `CLUSTER-IP`, and 5 network policies.
+
+### 3. Delete the environment
+
+First press **Ctrl+C in terminal 2** to stop the dashboard. Then in terminal 1:
+
+```bash
+cd ~
+k3d cluster delete team1
+rm -rf ~/inet4031-team-1
+k3d cluster list
+```
+
+You should see: `team1` is gone from the list.
+
+### 4. Rebuild the environment from GitHub (about 5 minutes)
+
+```bash
+cd ~
+git clone https://github.com/TrevnewUMN/inet4031-team-1.git
+cd ~/inet4031-team-1
+bash capstone/networking-cloud/scripts/rebuild.sh
+```
+
+You should see: one line per step starting with `===` and the time, ending with `=== Done`.
+
+### 5. Re-run the Environment Checkpoint
+
+```bash
+bash capstone/networking-cloud/scripts/checkpoint.sh
+```
+
+You should see: the same results as step 1. If `kubectl top` says metrics are not available yet, wait about a minute and run it again. That is normal on a brand-new cluster.
+
+### 6. Show the solution is complete and functional again
+
+```bash
+bash capstone/networking-cloud/scripts/proof-of-life.sh
+bash capstone/networking-cloud/scripts/status.sh
+```
+
+You should see: `PROOF OF LIFE: PASS`, then `/health -> 200` and `/api/incidents -> 200`.
+
+### 7. Delete the environment for the next team
+
+```bash
+cd ~
+k3d cluster delete team1
+rm -rf ~/inet4031-team-1
+```
+
+### If something goes wrong
+
+- **Never press Ctrl+C while a script is running in terminal 1.** Ctrl+C is only for stopping the dashboard in terminal 2.
+- A pasted command looks cut off or stuck at `>`: press Ctrl+C once to clear the line, then paste one line at a time.
+- Say what happened out loud, keep going with the next step, and log it afterwards in `capstone/networking-cloud/REBUILD-GAPS.md`.
+
 ## Project Overview
 
 This repository contains Team 1's work for INET 4031. Our project uses a three-tier application with Nginx as the frontend, Flask as the backend, and PostgreSQL as the database.
