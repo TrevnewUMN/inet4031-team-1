@@ -1,5 +1,7 @@
 # Week 14 presentation plan (Shared VM, live)
 
+> **Superseded.** This was our first plan. The final run of show follows the professor's order (checkpoint, show it works, delete, rebuild from GitHub, checkpoint, show it works, delete) and is in the top-level README under "Presentation day: every command, step by step".
+
 The capstone guide asks Shared VM teams to clone the repo live, bring the app up from the README, and show track evidence. The track asks for an 8 to 10 minute CLI demo: baseline, scale-up under load, node drill with k6 running, and network trace. **Ask the TA whether the rebuild counts inside the 8 to 10 minutes.** This plan starts the rebuild first and talks over it, so both fit in about 10 minutes.
 
 ## Setup
@@ -21,7 +23,7 @@ watch -n 2 'kubectl get nodes; echo; kubectl get pods -l "app in (flask,nginx)" 
 | Time | Speaker | Tim types in Terminal A | What to say |
 | --- | --- | --- | --- |
 | 0:00 | Mohamud | `git clone https://github.com/TrevnewUMN/inet4031-team-1.git && cd inet4031-team-1` then `bash capstone/networking-cloud/scripts/rebuild.sh` | Harborlight expects 3x traffic and needs the app to keep working if a node dies, with no new paid services and 768Mi of extra memory. Everything comes back from our repo: one script, no sudo, no Ansible, no tofu. |
-| 0:30 | Hiwi | (rebuild running) | Baseline from `evidence/baseline-k6.txt`: 8.41 req/s, p95 306 ms, 0% failed. Our QA test cases and results are in `docs/qa-report-final.md`. |
+| 0:30 | Aisha | (rebuild running) | Baseline from `evidence/baseline-k6.txt`: 8.41 req/s, p95 306 ms, 0% failed. Our QA test cases and results are in `docs/qa-report-final.md`. |
 | 1:30 | Mohamud | (rebuild running) | What we changed (ADR-001): 2 nginx pods with a retry, Flask readiness probes and spread across nodes, an HPA from 2 to 4 pods at 60% CPU, and PDBs. |
 | 2:30 | Anwar | (rebuild running) | Memory: worst case 448Mi of our 768Mi budget, `maxReplicas` capped at 4 (`MEMORY-BUDGET.md`). |
 | 3:30 | Tim | (rebuild running) | The request path diagram in `ARCHITECTURE.md`: load balancer on 8091, nginx Service, `flask` DNS name and Service, Flask pods, `db` Service, database, and the NetworkPolicy for each hop. |
