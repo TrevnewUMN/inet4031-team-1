@@ -1,0 +1,17 @@
+# Risk Register: Track 5, Networking and Cloud Infrastructure
+
+Likelihood and impact are rated Low, Medium or High for Harborlight's statustracker on the shared VM. "Owner" is who on Team 1 watches the risk.
+
+| ID | Risk | Likelihood | Impact | What we did (control) | What is left (residual risk) | Owner | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | CoreDNS runs one copy; if its node stops, pods cannot look up `flask` or `db` | Medium | High | Found in node drill 1 and documented (ARCHITECTURE.md, CONTROLS NC-17) | About half of `/api/incidents` requests failed while CoreDNS's node was down. A second CoreDNS copy would fit the budget (448 + 170 = 618Mi) but is a cluster-wide change on a shared VM | Mohamud | Open, accepted |
+| R2 | PostgreSQL is a single pod; losing its node stops the app's data | Medium | High | Drills stop the agent that does not host the database; the track rules out scaling the database | A real node loss under the database means errors until it is rescheduled. Harborlight must decide on data-loss and downtime targets before paying for a replicated database | Mohamud | Open, accepted |
+| R3 | At 3x traffic Flask is slow even at 4 pods | High | Medium | HPA 2 to 4 at 60% CPU; ramped load; patient probes so busy pods are not restarted | 0.00% failed, but p95 rose from 306 ms to 5.67 s. Next step: more CPU per pod or a cheaper `/api/incidents` (the track caps Flask at 4) | Mohamud | Open, monitored |
+| R4 | Kubernetes takes about 48 s to notice a stopped node and keeps sending traffic to its pods | High | Medium | nginx 1 s connect timeout and retry on another Flask pod (CONTROLS NC-05) | Drill 2: 0.57% failed, under the 1% goal | Mohamud, Tim | Mitigated |
+| R5 | A change goes live without review and breaks the app | Medium | High | Branch protection: pull request plus one approving review; rebuild and check scripts | A reviewer who does not run the change can still miss a problem | Tim | Mitigated |
+| R6 | The environment cannot be rebuilt from the repo on demo day | Medium | High | `rebuild.sh`, dry runs, REBUILD-GAPS.md, step-by-step commands in the README | A new VM can be missing setup the script does not cover (gap 6: user not in the `docker` group) | Tim | Mitigated |
+| R7 | Memory use grows past the 768Mi budget | Low | Medium | Limits on every pod we add; `maxReplicas: 4`; nginx fixed at 2 (MEMORY-BUDGET.md) | Worst case 448Mi; a new component (for example a service mesh) would need a new budget | Anwar | Mitigated |
+| R8 | Other teams on the shared VM affect our CPU and test results | High | Medium | Short drills, run at quiet times; results compared with our own baseline | Numbers can vary from run to run | Team | Accepted |
+| R9 | A real password ends up in git | Low | High | Only placeholder lab passwords in `db-secret.yaml` and `flask-secret.yaml`; real passwords stay on the lab cluster | The repository has not been secret-scanned yet; `collect-evidence.sh` runs gitleaks where it is installed | Mohamud | Open, scan planned |
+| R10 | Monitoring is blocked by the network policies, so problems go unseen | Medium | Medium | `allow-prometheus-to-flask` opens only TCP 5000 from Prometheus (CONTROLS NC-03) | Other tiers (nginx, database) are not scraped | Tim | Mitigated |
+| R11 | The Flask service account is used to read or change other resources | Low | Medium | Role `flask-reader` allows only get/list ConfigMaps; token not automounted (CONTROLS NC-18) | Verified with `kubectl auth can-i` by `collect-evidence.sh` | Jama | Mitigated |

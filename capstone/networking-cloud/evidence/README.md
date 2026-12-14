@@ -13,5 +13,6 @@ Where to find the proof for each item in the capstone guide's EVIDENCE-CHECKLIST
 | Environment Checkpoint | | `environment-checkpoint.txt`, script `../scripts/checkpoint.sh` |
 | Rebuild proof of life | | `proof-of-life-live.txt` (live cluster, PASS) |
 | QA test cases and results | | `../../../docs/qa-report-final.md` |
+| RBAC test, NetworkPolicy allowed/denied test, secret scan | | Run `bash capstone/networking-cloud/scripts/collect-evidence.sh` from the repo root: it saves `collected-<date>-<time>/` with `06-rbac.txt`, `07-networkpolicy-test.txt` and (where gitleaks is installed) `gitleaks-report.json`. Earlier NetworkPolicy test output: `networkpolicy-denied-test.txt` |
 
 Other supporting files: `nginx-ha.txt`, `flask-ha.txt`, `hpa-created.txt`, `flask-manifest-vs-live.txt` (live Flask matches `manifests/flask-deployment.yaml`; found the CPU limit drift), `drill-*-before.txt`.

@@ -53,6 +53,10 @@ bash capstone/networking-cloud/scripts/proof-of-life.sh
 - `manifests/db-secret.yaml` and `manifests/flask-secret.yaml` hold placeholder lab passwords so a fresh rebuild works. The real passwords on our lab cluster are not in git. Never apply those two files to the existing cluster.
 - To operate, test, and recover the system (load tests, node drill, rollback), see `capstone/networking-cloud/RUNBOOK.md`.
 
+## Capstone documentation (Track 5: Networking and Cloud Infrastructure)
+
+Everything for the capstone is in [`capstone/networking-cloud/`](capstone/networking-cloud/README.md): a week-by-week challenge log (Weeks 10 to 14), the ADR, architecture diagram and network analysis, RUNBOOK, tool versions, memory budget, rebuild gap log, control matrix, risk register, three policies, and the evidence for every success criterion. The QA report and the final retrospective are in [`docs/qa-report-final.md`](docs/qa-report-final.md) and [`docs/final-sprint-retrospective.md`](docs/final-sprint-retrospective.md).
+
 ## Presentation day: every command, step by step
 
 This is the full live demo in the professor's order, written so the person driving (Tim) can copy each block, paste it, and press Enter. Each step says what you should see before moving on. Run everything as your normal user, not root.
@@ -308,13 +312,13 @@ The main project folders are:
 5. Deploy the application using the appropriate Kubernetes and OpenTofu configurations.
 6. Run the validation scripts and check the application health.
 
-This is our planned recovery process. A complete rebuild still needs to be tested.
+This was our original plan. The tested rebuild is now `bash capstone/networking-cloud/scripts/rebuild.sh` (see "How to run this" above); every gap found while testing it is in `capstone/networking-cloud/REBUILD-GAPS.md`.
 
 ## Known Issues and Remaining Work
 
-- The shared VM has experienced low disk space, which caused Kubernetes pods to be evicted.
-- The Flask container image needs to be restored before the application can run successfully.
-- Week 3 Kubernetes manifests and Ansible automation need to be reviewed.
-- The Week 3 validation script and QA report still need to be completed and checked.
-- The Flask image name needs to be consistent between the Kubernetes cluster and OpenTofu configuration.
-- The full environment recovery process still needs to be verified.
+The earlier issues in this section (low disk space, a missing Flask image, unchecked Week 3 automation, an untested rebuild) were fixed during Weeks 5 to 13; `capstone/networking-cloud/scripts/rebuild.sh` now rebuilds everything from this repo. What is still open, from `capstone/networking-cloud/RISK-REGISTER.md`:
+
+- CoreDNS runs one copy, so losing its node breaks name lookups inside the cluster (risk R1).
+- PostgreSQL is a single pod; the track does not allow scaling it (risk R2).
+- At 3x traffic nothing fails, but responses slow down because Flask's CPU is the limit even at 4 pods (risk R3).
+- The repository has not been secret-scanned yet; `capstone/networking-cloud/scripts/collect-evidence.sh` runs gitleaks where it is installed (risk R9).
